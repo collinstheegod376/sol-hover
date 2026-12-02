@@ -37,11 +37,12 @@ function flushPrefetchBatch() {
   }
 
   try {
+    if (typeof chrome === "undefined" || !chrome.runtime?.id) return;
     const msg: InspectMessageRequest = {
       type: "SOLPEEK_PREFETCH",
       addresses: batch,
     };
-    chrome.runtime?.sendMessage(msg, () => {
+    chrome.runtime.sendMessage(msg, () => {
       void chrome.runtime?.lastError;
     });
   } catch {

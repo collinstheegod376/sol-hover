@@ -74,6 +74,7 @@ function SolPeekOverlay({ hoverDelayMs }: { hoverDelayMs: number }) {
 
   const hydrateSafety = useCallback(
     (address: string, requestId: number, forceRefresh = false) => {
+      if (typeof chrome === "undefined" || !chrome.runtime?.id) return;
       try {
         chrome.runtime.sendMessage(
           { type: "SOLPEEK_GET_SAFETY", address, forceRefresh },
@@ -149,6 +150,23 @@ function SolPeekOverlay({ hoverDelayMs }: { hoverDelayMs: number }) {
         setLoading(true);
         setError(null);
         if (forceRefresh) setData(null);
+      }
+
+      if (typeof chrome === "undefined" || !chrome.runtime?.id) {
+        const msg = "SolPeek was reloaded — please refresh this tab.";
+        pendingFetchRef.current = {
+          address,
+          requestId,
+          loading: false,
+          data: null,
+          error: msg,
+        };
+        if (activeAddressRef.current === address) {
+          setLoading(false);
+          setError(msg);
+          setData(null);
+        }
+        return;
       }
 
       let settled = false;
