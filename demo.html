@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolPeek — Local Hover Test Page</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0b0f13;
+        color: #e6eff2;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 48px 20px;
+      }
+      .container {
+        max-width: 680px;
+        width: 100%;
+      }
+      h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      p.lead {
+        color: #8b9da7;
+        margin-bottom: 28px;
+        line-height: 1.5;
+      }
+      .post {
+        background: #121920;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+      }
+      .handle {
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+      .handle span {
+        font-weight: 400;
+        color: #6d818c;
+        margin-left: 6px;
+      }
+      .body {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #d6e2e8;
+        word-break: break-word;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>SolPeek Local Test Feed</h1>
+      <p class="lead">
+        Load the built <code>dist/</code> folder as an unpacked extension in Chrome
+        (enable "Allow access to file URLs" for local files), then hover over any
+        underlined Solana address below.
+      </p>
+
+      <div class="post">
+        <div class="handle">Trader Alpha <span>@sol_trader · 2m</span></div>
+        <div class="body">
+          Watching JUP today — CA: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+          and also keeping an eye on BONK: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="handle">Memecoin Desk <span>@wif_watch · 9m</span></div>
+        <div class="body">
+          WIF volume picking up again: EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm
+          <br />
+          USDC mint for reference: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="handle">Whale Watcher <span>@onchain_eye · 18m</span></div>
+        <div class="body">
+          Treasury / Wallet check: 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+          <br />
+          Non-Solana random string (should NOT highlight): thisisnotavalidsolanaaddressstring12345
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

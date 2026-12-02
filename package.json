@@ -1,0 +1,35 @@
+{
+  "name": "solpeek",
+  "version": "1.0.0",
+  "description": "Open-source hover-to-inspect Solana browser extension for X, Discord, Telegram Web, and beyond.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "keywords": [
+    "solana",
+    "chrome-extension",
+    "crypto",
+    "defi",
+    "dexscreener",
+    "rugcheck",
+    "open-source"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.295",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

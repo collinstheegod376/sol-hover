@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "SolPeek — Solana Hover Inspector",
+  "short_name": "SolPeek",
+  "version": "1.0.0",
+  "description": "Hover any Solana token or wallet address on X, Discord, Telegram Web, or any site to inspect live price, liquidity, and safety.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.dexscreener.com/*",
+    "https://api.rugcheck.xyz/*",
+    "https://mainnet.helius-rpc.com/*",
+    "https://api.mainnet-beta.solana.com/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SolPeek — Solana Hover Inspector",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
